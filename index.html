@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Counter</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Arial;background:#fff;color:#111}
+    .container{max-width:520px;margin:40px auto;padding:0 16px}
+    .counter{display:grid;gap:16px;justify-items:center}
+    .value{font-size:64px;font-weight:700}
+    .btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+    button{padding:10px 14px;border:1px solid #ddd;border-radius:8px;background:#f7f7f7;cursor:pointer}
+    button:hover{background:#f0f0f0}
+    button:active{transform:translateY(1px)}
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="counter">
+      <div class="value" id="counter-value">0</div>
+      <div class="btns">
+        <button id="btn-inc">Increase</button>
+        <button id="btn-dec">Decrease</button>
+        <button id="btn-reset">Reset</button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    class Counter{
+      constructor(counter = 0){ this.counter = counter; }
+      increase(){ return ++this.counter; }
+      decrease(){ return --this.counter; }
+      reset(){ this.counter = 0; return this.counter; }
+    }
+    const valueEl = document.getElementById("counter-value");
+    const btnInc = document.getElementById("btn-inc");
+    const btnDec = document.getElementById("btn-dec");
+    const btnRes = document.getElementById("btn-reset");
+
+    const counter = new Counter(0);
+    function render(){ valueEl.textContent = String(counter.counter); }
+
+    btnInc.addEventListener("click", () => { counter.increase(); render(); });
+    btnDec.addEventListener("click", () => { counter.decrease(); render(); });
+    btnRes.addEventListener("click", () => { counter.reset(); render(); });
+
+    render();
+  </script>
+</body>
+</html>

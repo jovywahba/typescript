@@ -1,0 +1,16 @@
+{
+  "name": "ts-lab-user-counter",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch",
+    "clean": "rimraf dist",
+    "start": "live-server --port=5173 --open=index.html"
+  },
+  "devDependencies": {
+    "live-server": "^1.2.2",
+    "rimraf": "^6.0.1",
+    "typescript": "^5.6.3"
+  }
+}

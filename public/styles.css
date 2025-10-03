@@ -1,0 +1,8 @@
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Arial;background:#ffffff;color:#111}
+.container{max-width:520px;margin:40px auto;padding:0 16px}
+.counter{display:grid;gap:16px;justify-items:center}
+.value{font-size:64px;font-weight:700}
+.btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+button{padding:10px 14px;border:1px solid #ddd;border-radius:8px;background:#f7f7f7;cursor:pointer}
+button:hover{background:#f0f0f0}
+button:active{transform:translateY(1px)}
